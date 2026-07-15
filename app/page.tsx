@@ -64,7 +64,7 @@ export default function Home() {
             the lights are on.
           </p>
           <div className="mt-8 flex gap-3">
-            <Link href="/login">
+            <Link href="/dashboard">
               <Button variant="primary" size="lg">
                 View Dashboard &rarr;
               </Button>
