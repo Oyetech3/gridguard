@@ -22,7 +22,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Topbar placeholder="Search system assets..." />
+      {/* <Topbar placeholder="Search system assets..." /> */}
 
       <div className="p-8">
         <div className="mb-6 flex items-start justify-between">
