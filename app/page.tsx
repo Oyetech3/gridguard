@@ -66,12 +66,12 @@ export default function Home() {
           <div className="mt-8 flex gap-3">
             <Link href="/login">
               <Button variant="primary" size="lg">
-                Initialize Deployment &rarr;
+                View Dashboard &rarr;
               </Button>
             </Link>
-            <Button variant="outlined" size="lg">
+            {/*<Button variant="outlined" size="lg">
               View Documentation
-            </Button>
+            </Button>*/}
           </div>
         </div>
 
@@ -97,9 +97,9 @@ export default function Home() {
             </p>
           </Card>
           <Card className="bg-primary-container text-on-primary">
-            <BellRing className="mb-3" size={22} />
-            <h3 className="font-semibold">Instant critical alerts</h3>
-            <p className="mt-1 text-sm text-on-primary-container/90">
+            <BellRing className="mb-3 text-primary-container" size={22} />
+            <h3 className="font-semibold text-on-surface">Instant critical alerts</h3>
+            <p className="mt-1 text-sm text-on-surface-variant">
               Get notified the moment an outage is detected or power is restored.
             </p>
           </Card>
