@@ -1,0 +1,75 @@
+// Postgres — required for deployment (Vercel has no persistent disk, so
+// SQLite's file-based DB won't survive between requests there). Use a free
+// Postgres instance from Neon or Supabase; see README for setup.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A physical monitoring point (in this project's scope, just one: the
+/// single ESP32 sensing node described in Chapter 3).
+model Node {
+  id        String    @id @default(cuid())
+  nodeId    String    @unique // e.g. "NODE_GG_01"
+  label     String?
+  createdAt DateTime  @default(now())
+
+  readings  Reading[]
+  events    OutageEvent[]
+}
+
+/// One raw ON/OFF sample reported by the ESP32 (via the relay) each time it
+/// polls. Kept for a short-term status timeline and as a "last seen" signal
+/// that the sensor is still alive and reporting.
+model Reading {
+  id        String   @id @default(cuid())
+  nodeId    String
+  node      Node     @relation(fields: [nodeId], references: [nodeId])
+  status    String   // "ONLINE" | "OUTAGE"
+  timestamp DateTime @default(now())
+
+  @@index([nodeId, timestamp])
+}
+
+/// A continuous span of time the node spent in one status. A new row opens
+/// whenever the status changes; the previous row's `endedAt` is set at the
+/// same moment. This is what powers the History page and outage stats.
+model OutageEvent {
+  id          String    @id @default(cuid())
+  nodeId      String
+  node        Node      @relation(fields: [nodeId], references: [nodeId])
+  status      String    // "ONLINE" | "OUTAGE"
+  startedAt   DateTime
+  endedAt     DateTime?
+  durationSec Int?
+
+  @@index([nodeId, startedAt])
+}
+
+/// A user-facing alert, generated automatically when an OutageEvent opens
+/// (e.g. "Power outage detected" / "Electricity restored").
+model Notification {
+  id        String   @id @default(cuid())
+  severity  String   // "critical" | "info" | "recovery" | "system"
+  title     String
+  body      String
+  tags      String   // comma-separated; SQLite has no native array type
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+/// A browser's Web Push subscription, saved when someone taps "Enable Power
+/// Alerts" on the installed PWA. Used to send a real push notification the
+/// moment an OutageEvent opens (see /api/telemetry).
+model PushSubscription {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+}

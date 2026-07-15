@@ -1,0 +1,15 @@
+[Unit]
+Description=GridGuard IoT relay
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/gridguard/server
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=3
+EnvironmentFile=/home/ubuntu/gridguard/server/.env
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target
