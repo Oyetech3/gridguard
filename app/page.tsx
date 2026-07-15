@@ -50,20 +50,20 @@ export default function Home() {
         </Link>
       </header>
 
-      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 py-6 md:grid-cols-2 md:py-24">
         <div>
           <span className="label-mono mb-4 inline-block rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
             Vigilant Power Monitoring
           </span>
-          <h1 className="text-4xl font-bold leading-tight text-on-surface md:text-5xl">
+          <h1 className="text-3xl font-bold leading-tight text-on-surface md:text-5xl">
             Precision control over your electrical grid.
           </h1>
-          <p className="mt-4 max-w-md text-lg text-on-surface-variant">
+          <p className="mt-4 max-w-md text-base text-on-surface-variant">
             GridGuard IoT detects power availability the moment it changes and puts a live,
             web-based status in front of the people who need it &mdash; no more guessing whether
             the lights are on.
           </p>
-          <div className="mt-8 flex gap-3">
+          <div className="mt-6 flex gap-3">
             <Link href="/dashboard">
               <Button variant="primary" size="lg">
                 View Dashboard &rarr;
@@ -153,18 +153,18 @@ export default function Home() {
             A final-year project turned real monitoring tool &mdash; built with Next.js and an
             ESP32 sensing node.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          {/* <div className="mt-6 flex justify-center gap-3">
             <Link href="/signup">
               <Button variant="primary" size="lg">
                 Request Access
               </Button>
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
 
       <footer className="border-t border-outline-variant/30 px-6 py-8 text-center text-sm text-on-surface-variant">
-        © {new Date().getFullYear()} GridGuard IoT &mdash; Development of a Web-Based
+        © {new Date().getFullYear()} GridGuard IoT - Development of a Web-Based
         Electricity Detection System
       </footer>
     </div>
