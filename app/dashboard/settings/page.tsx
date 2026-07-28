@@ -65,7 +65,7 @@ export default function SettingsPage() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+          {/* <Card className="lg:col-span-2">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-on-surface">Profile Information</h2>
               <Button variant="primary" size="sm">
@@ -106,9 +106,9 @@ export default function SettingsPage() {
                 />
               </div>
             </div>
-          </Card>
+          </Card> */}
 
-          <Card>
+          {/* <Card>
             <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-on-surface">
               <ShieldCheck size={18} className="text-primary-container" /> Security
             </h2>
@@ -129,7 +129,7 @@ export default function SettingsPage() {
                 Active
               </span>
             </div>
-          </Card>
+          </Card> */}
 
           <Card>
             <h2 className="mb-1 text-lg font-semibold text-on-surface">Power Alerts</h2>
@@ -202,7 +202,7 @@ export default function SettingsPage() {
           </Card>
         </div>
 
-        <Card className="mt-6 p-0">
+        {/* <Card className="mt-6 p-0">
           <div className="flex items-center justify-between border-b border-outline-variant/20 px-6 py-4">
             <h2 className="text-lg font-semibold text-on-surface">Authorized Device Access</h2>
             <span className="label-mono rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
@@ -235,9 +235,9 @@ export default function SettingsPage() {
               ))}
             </tbody>
           </table>
-        </Card>
+        </Card> */}
 
-        <Card className="mt-6 border-error/40">
+        {/* <Card className="mt-6 border-error/40">
           <h2 className="mb-1 flex items-center gap-2 font-semibold text-error">Danger Zone</h2>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="max-w-lg text-sm text-on-surface-variant">
@@ -248,7 +248,7 @@ export default function SettingsPage() {
               Deactivate Account
             </button>
           </div>
-        </Card>
+        </Card> */}
       </div>
     </>
   );

@@ -97,13 +97,13 @@ export default function Sidebar() {
               <p className="text-xs text-success">ONLINE</p>
             </div>
           </div>
-          <Link
+          {/* <Link
             href="/login"
             className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-on-surface-variant hover:bg-surface-container-low"
           >
             <LogOut size={18} strokeWidth={2} />
             Logout
-          </Link>
+          </Link> */}
         </div>
     </aside>
     </>

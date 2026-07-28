@@ -8,7 +8,7 @@ function buildNotification(nodeId: string, from: string | null, to: string) {
     return {
       severity: "critical",
       title: "Power outage detected",
-      body: `${nodeId} reported a power outage. Immediate inspection recommended.`,
+      body: `${nodeId} reported a power outage. Immediate Report.`,
       tags: `CRITICAL,${nodeId}`,
     };
   }

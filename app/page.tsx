@@ -43,7 +43,7 @@ export default function Home() {
           <a href="#architecture">Technology</a>
           <a href="#stats">Benefits</a>
         </nav>
-        <Link href="/login">
+        <Link href="/dashboard">
           <Button variant="primary" size="md">
             Get Started
           </Button>
