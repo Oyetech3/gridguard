@@ -65,7 +65,7 @@ function broadcast(data, exceptClient) {
     }
   }
 }
-
+ console.log ("New changes made")
 async function persist(reading) {
   try {
     const res = await fetch(`${NEXT_API_URL}/api/telemetry`, {

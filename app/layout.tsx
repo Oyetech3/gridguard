@@ -4,9 +4,9 @@ import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
+variable: "--font-inter",
+subsets: ["latin"],
+display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
