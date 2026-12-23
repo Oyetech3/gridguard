@@ -1,12 +1,21 @@
 node_modules
 .next
 out
-.env*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Server environment variables
+server/.env
+server/.env.*
+!server/.env.example
+
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Prisma
 prisma/dev.db
 prisma/dev.db-journal
-server/node_modules
-server/.env
-.env
